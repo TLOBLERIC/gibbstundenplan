@@ -1,0 +1,84 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+			  xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+			 
+             x:Class="gibbstundenplan.Pages.InfoPage"
+             Title="InfoPage">
+    <ScrollView>
+		<StackLayout Padding="20" Spacing="15" HorizontalOptions="Center">
+			<Image Source="logo.png"
+				 HeightRequest="250"
+				 WidthRequest="250"
+				 HorizontalOptions="Center" />
+
+			<Label Text="Willkommen zu der Stundenplanapp, auf dieser Seite findest du Informationen über die App und lernst wie man sie bedient"
+       Style="{StaticResource Title2}"
+				  		/>
+			
+		  <Label Text="Häufig gestellte Fragen, klicken sie auf die Frage um die Antwort zu bekommen." 
+                   Style="{StaticResource Title2}"
+			/>
+			<!-- Erste Frage -->
+			<toolkit:Expander>
+				<toolkit:Expander.Header>
+					<Label Text="Was ist diese App?" Style="{StaticResource Caption1}"/>
+				</toolkit:Expander.Header>
+				<toolkit:Expander.Content>
+					<Label Text="Diese App ist eine Stundenplananwendung, die Ihnen hilft, Ihre Zeit effizient zu organisieren."
+                           FontSize="16"
+                           TextColor="Green" />
+				</toolkit:Expander.Content>
+			</toolkit:Expander>
+
+			<!-- Zweite Frage -->
+			<toolkit:Expander>
+				<toolkit:Expander.Header>
+					<Label Text="Wie füge ich Stunden hinzu?" Style="{StaticResource Caption1}" />
+				</toolkit:Expander.Header>
+				<toolkit:Expander.Content>
+					<Label Text="Gehen Sie zum Stundenplan und klicken Sie auf das Plus-Symbol, um neue Stunden hinzuzufügen. Sie können sie auch ändern indem sie auf die bereits bestehenden Stunden klicken."
+                           FontSize="16"
+                           TextColor="Green" />
+				</toolkit:Expander.Content>			
+			</toolkit:Expander>
+			
+				<toolkit:Expander>
+				<toolkit:Expander.Header>
+					<Label Text="Wie füge ich einen neuen Lehrer hinzu" Style="{StaticResource Caption1}" />
+				</toolkit:Expander.Header>
+				<toolkit:Expander.Content>
+					<Label Text="Dies können sie unter Lehrer machen, dort können sie die es gleich wie bei den Stundne hinzufügen."
+                           FontSize="16"
+                           TextColor="Green" />
+				</toolkit:Expander.Content>
+			</toolkit:Expander>
+
+		
+
+
+		
+			<Label Text="Gib deinen Namen ein:" FontSize="18" />
+			<Entry Text="{Binding Eingabe}" Placeholder="Name" />
+
+			<Label Text="{Binding Fehlermeldung}"
+				   TextColor="Red"
+				   FontSize="14"
+				   IsVisible="{Binding ZeigeFehlermeldung}" />
+
+			<Button Text="Absenden"
+					Command="{Binding AbsendenCommand}" />
+
+			<Label Text="{Binding Bestaetigung}"
+				   TextColor="Green"
+				   FontSize="16"
+				   IsVisible="{Binding ZeigeBestaetigung}" />
+
+
+
+
+
+
+		</StackLayout>
+    </ScrollView>
+</ContentPage>
+

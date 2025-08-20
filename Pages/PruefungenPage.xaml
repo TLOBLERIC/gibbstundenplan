@@ -1,0 +1,35 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="gibbstundenplan.Pages.PruefungenPage"
+             Title="Prüfungen">
+    <ContentPage.Content>
+        <VerticalStackLayout Padding="10">
+            <!-- Titel -->
+            <Label Text="Prüfungen verwalten" FontSize="24" HorizontalOptions="Center" />
+
+            <!-- Liste der Prüfungen -->
+            <CollectionView ItemsSource="{Binding Pruefungen}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="10" Margin="5" BorderColor="Green" CornerRadius="10">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Titel}" FontSize="18" FontAttributes="Bold" />
+                                <Label Text="{Binding Datum}" />
+                                <Label Text="{Binding Fach}" />
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Formular für neue Prüfung -->
+            <StackLayout Padding="10" Spacing="5">
+                <Entry Placeholder="Titel der Prüfung" Text="{Binding NeuerTitel}" />
+                <Entry Placeholder="Fach" Text="{Binding NeuesFach}" />
+                <DatePicker Date="{Binding NeuesDatum}" />
+                <Button Text="Prüfung hinzufügen" Command="{Binding HinzufuegenPruefungCommand}" />
+            </StackLayout>
+        </VerticalStackLayout>
+    </ContentPage.Content>
+</ContentPage>
+
